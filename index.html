@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portafolio Técnico de Darwin Braca - Platform & DevSecOps Engineer | Kubernetes, GitOps, SRE, Observabilidad y Edge Computing">
+    <meta name="description" content="Portafolio Técnico de Darwin Braca - Platform & DevOps Engineer | Kubernetes, GitOps, SRE, Observabilidad y Edge Computing">
     <title>Darwin Braca | Platform & DevOps Engineer</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -33,7 +33,6 @@
             line-height: 1.6;
         }
 
-        /* Navbar Enterprise */
         .navbar {
             position: sticky;
             top: 0;
@@ -173,7 +172,6 @@
 
         .section-title i { color: var(--accent-color); }
 
-        /* Highlight Enterprise Metrics */
         .metrics-bar {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -204,7 +202,6 @@
             margin-top: 4px;
         }
 
-        /* Case Study Card */
         .case-study {
             background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, var(--card-bg) 100%);
             border: 1px solid rgba(56, 189, 248, 0.4);
@@ -274,10 +271,7 @@
 
         .case-block li strong { color: #e2e8f0; }
 
-        .roadmap-block {
-            border-left: 3px solid var(--accent-purple);
-        }
-
+        .roadmap-block { border-left: 3px solid var(--accent-purple); }
         .roadmap-block h4 { color: var(--accent-purple); }
 
         .projects-grid {
@@ -361,10 +355,12 @@
             display: flex;
             gap: 10px;
             margin-top: auto;
+            flex-wrap: wrap;
         }
 
         .btn-action {
             flex: 1;
+            min-width: 120px;
             padding: 9px 12px;
             border-radius: 8px;
             font-size: 0.8rem;
@@ -383,6 +379,12 @@
             background: var(--btn-github);
             color: #fff;
             border: 1px solid var(--border-color);
+        }
+
+        .btn-gitlab {
+            background: #fc6d26;
+            color: #fff;
+            border: 1px solid #e24329;
         }
 
         .btn-demo { background: var(--btn-demo); color: #fff; }
@@ -479,7 +481,7 @@
     <header>
         <img src="perfil.jpg" alt="Darwin Braca" class="profile-img">
         <h1>Darwin Braca</h1>
-        <p class="subtitle">Platform & DevSecOps Engineer</p>
+        <p class="subtitle">Platform & DevOps Engineer</p>
         <div class="status-pill">
             <i class="fas fa-circle"></i> Disponible para proyectos de Infraestructura, GitOps & SRE
         </div>
@@ -496,7 +498,6 @@
 
     <div class="main-container">
 
-        <!-- Métricas de Enfoque -->
         <div class="metrics-bar">
             <div class="metric-box">
                 <div class="value">CI/CD</div>
@@ -516,7 +517,6 @@
             </div>
         </div>
 
-        <!-- Caso de Estudio del Último Proyecto -->
         <div class="section-title" id="case-study">
             <i class="fas fa-microchip"></i> Último Caso de Estudio
         </div>
@@ -576,7 +576,7 @@
                 </div>
             </div>
 
-            <div class="tech-badges" style="margin-bottom: 0;">
+            <div class="tech-badges" style="margin-bottom: 16px;">
                 <span class="mini-badge">Python / Flask</span>
                 <span class="mini-badge">Gunicorn</span>
                 <span class="mini-badge">SQLite WAL</span>
@@ -590,16 +590,23 @@
                 <span class="mini-badge">Render</span>
                 <span class="mini-badge">Telegram API</span>
             </div>
+
+            <div class="card-actions">
+                <a href="https://gitlab.com/personal-group5532131/monitoreo-tasas-bancarias" target="_blank" class="btn-action btn-gitlab">
+                    <i class="fab fa-gitlab"></i> Repositorio GitLab (Principal)
+                </a>
+                <a href="https://github.com/dbraca11/-monitoreo-tasas-bancarias" target="_blank" class="btn-action btn-github">
+                    <i class="fab fa-github"></i> Espejo GitHub
+                </a>
+            </div>
         </div>
 
-        <!-- Proyectos Destacados -->
         <div class="section-title" id="projects">
             <i class="fas fa-code-branch"></i> Proyectos & Laboratorios
         </div>
 
         <div class="projects-grid">
 
-            <!-- Proyecto NUEVO: Kubernetes Progressive Delivery Lab -->
             <div class="project-card featured">
                 <div>
                     <div class="card-header">
@@ -628,7 +635,6 @@
                 </div>
             </div>
 
-            <!-- Proyecto: AppMovil -->
             <div class="project-card">
                 <div>
                     <div class="card-header">
@@ -654,7 +660,6 @@
                 </div>
             </div>
 
-            <!-- Proyecto: Automatización de Infraestructura con Ansible -->
             <div class="project-card">
                 <div>
                     <div class="card-header">
@@ -680,7 +685,6 @@
                 </div>
             </div>
 
-            <!-- Proyecto: SecureShop DevSecOps Lab -->
             <div class="project-card">
                 <div>
                     <div class="card-header">
@@ -704,7 +708,6 @@
                 </div>
             </div>
 
-            <!-- Proyecto: Acme Payments GitOps -->
             <div class="project-card">
                 <div>
                     <div class="card-header">
@@ -727,7 +730,6 @@
                 </div>
             </div>
 
-            <!-- Proyecto: Observabilidad y Automatización DevOps -->
             <div class="project-card">
                 <div>
                     <div class="card-header">
@@ -749,29 +751,6 @@
                 </div>
             </div>
 
-            <!-- Proyecto: Bot Financiero (Tarjeta secundaria con fecha actualizada) -->
-            <div class="project-card">
-                <div>
-                    <div class="card-header">
-                        <h3>Bot Financiero & Pipeline CI/CD (Repo)</h3>
-                        <span class="project-date"><i class="far fa-calendar-alt"></i> Dic 2026</span>
-                    </div>
-                    <p class="card-description">Repositorio del proyecto de automatización de tasas BCV/Binance con Flask, SQLite WAL y despliegue híbrido. Ver caso de estudio arriba para el detalle de DevSecOps, SRE y Edge Computing.</p>
-                    <div class="tech-badges">
-                        <span class="mini-badge">Python</span>
-                        <span class="mini-badge">GitLab CI/CD</span>
-                        <span class="mini-badge">Telegram API</span>
-                        <span class="mini-badge">Render</span>
-                    </div>
-                </div>
-                <div class="card-actions">
-                    <a href="https://github.com/dbraca11/-monitoreo-tasas-bancarias" target="_blank" class="btn-action btn-github">
-                        <i class="fab fa-github"></i> Repositorio
-                    </a>
-                </div>
-            </div>
-
-            <!-- Proyecto: Orquestación Resiliente -->
             <div class="project-card">
                 <div>
                     <div class="card-header">
@@ -795,7 +774,6 @@
                 </div>
             </div>
 
-            <!-- Proyecto: Dockerización y Monitoreo Proactivo -->
             <div class="project-card">
                 <div>
                     <div class="card-header">
@@ -819,7 +797,6 @@
                 </div>
             </div>
 
-            <!-- Proyecto: Infraestructura Resiliente -->
             <div class="project-card">
                 <div>
                     <div class="card-header">
@@ -843,7 +820,6 @@
                 </div>
             </div>
 
-            <!-- Proyecto: IaC y Escalado Horizontal -->
             <div class="project-card">
                 <div>
                     <div class="card-header">
@@ -869,7 +845,6 @@
 
         </div>
 
-        <!-- Competencias Senior -->
         <div class="section-title" id="competencies">
             <i class="fas fa-award"></i> Competencias & Enfoque
         </div>
@@ -888,7 +863,6 @@
             </ul>
         </div>
 
-        <!-- Contacto -->
         <div class="contact-section" id="contact">
             <h3 style="margin:0 0 10px 0; font-size: 1.4rem;">¿Hablamos sobre un proyecto o vacante?</h3>
             <p style="color: var(--text-muted); margin:0; font-size: 0.92rem;">
