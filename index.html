@@ -3,63 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portafolio Técnico de Darwin Braca - Platform Engineer | Infraestructura, Observabilidad & Automatización">
-    <title>Darwin Braca | Portafolio Técnico</title>
+    <meta name="description" content="Portafolio Técnico de Darwin Braca - Platform & DevSecOps Engineer | Kubernetes, GitOps, SRE, Observabilidad y Edge Computing">
+    <title>Darwin Braca | Platform & DevSecOps Engineer</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --border-color: #334155;
+            --bg-color: #0b1120;
+            --card-bg: #111c33;
+            --card-hover: #162544;
+            --border-color: #253656;
             --accent-color: #38bdf8;
+            --accent-green: #10b981;
+            --accent-purple: #a855f7;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --btn-github: #24292e;
+            --btn-github: #1e293b;
             --btn-demo: #2563eb;
         }
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
+        *, *::before, *::after { box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 50%);
             margin: 0;
             padding: 0;
             color: var(--text-main);
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
-        header {
-            background: #111827;
-            padding: 40px 20px;
-            text-align: center;
+        /* Navbar Enterprise */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 17, 32, 0.85);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-brand i { color: var(--accent-color); }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--accent-color); }
+
+        header {
+            padding: 60px 20px 40px;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
         }
 
         .profile-img {
-            width: 110px;
-            height: 110px;
+            width: 120px;
+            height: 120px;
             border-radius: 50%;
             border: 3px solid var(--accent-color);
             object-fit: cover;
-            margin-bottom: 12px;
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+            margin-bottom: 16px;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.25);
         }
 
         h1 {
             margin: 5px 0;
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--text-main);
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
         }
 
         .subtitle {
             color: var(--accent-color);
-            font-size: 1rem;
-            font-weight: 500;
-            margin-bottom: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #34d399;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .status-pill i { font-size: 0.65rem; animation: pulse 2s infinite; }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
         }
 
         .tags {
@@ -67,67 +134,178 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 8px;
-            max-width: 850px;
+            max-width: 900px;
             margin: 0 auto;
         }
 
         .tag {
-            background: #1e293b;
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
             color: #cbd5e1;
             padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.82rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            font-family: 'JetBrains Mono', monospace;
         }
 
         .tag i { color: var(--accent-color); }
 
         .main-container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
+            max-width: 1120px;
+            margin: 20px auto 60px;
+            padding: 0 24px;
         }
 
         .section-title {
-            font-size: 1.25rem;
+            font-size: 1.35rem;
+            font-weight: 700;
             color: var(--text-main);
-            margin-bottom: 20px;
+            margin: 50px 0 24px;
             display: flex;
             align-items: center;
             gap: 10px;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
         }
+
+        .section-title i { color: var(--accent-color); }
+
+        /* Highlight Enterprise Metrics */
+        .metrics-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .metric-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .metric-box .value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .metric-box .label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 4px;
+        }
+
+        /* Case Study Card */
+        .case-study {
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, var(--card-bg) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+        }
+
+        .case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .case-header h2 {
+            margin: 0;
+            font-size: 1.6rem;
+            color: #fff;
+        }
+
+        .date-badge {
+            background: #0b1120;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin: 20px 0 24px;
+        }
+
+        .case-block {
+            background: rgba(11, 17, 32, 0.55);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .case-block h4 {
+            margin: 0 0 10px;
+            font-size: 0.95rem;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .case-block ul {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .case-block li { margin-bottom: 6px; }
+
+        .case-block li strong { color: #e2e8f0; }
+
+        .roadmap-block {
+            border-left: 3px solid var(--accent-purple);
+        }
+
+        .roadmap-block h4 { color: var(--accent-purple); }
 
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 40px;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 22px;
         }
 
         .project-card {
             background: var(--card-bg);
-            border-radius: 10px;
-            padding: 20px;
+            border-radius: 12px;
+            padding: 22px;
             border: 1px solid var(--border-color);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
 
         .project-card:hover {
-            transform: translateY(-3px);
+            transform: translateY(-4px);
             border-color: var(--accent-color);
+            background: var(--card-hover);
         }
 
         .project-card.featured {
-            border: 1px solid var(--accent-color);
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.12);
+            border-color: var(--accent-green);
+            box-shadow: 0 0 24px rgba(16, 185, 129, 0.12);
         }
 
         .card-header {
@@ -140,25 +318,26 @@
 
         .card-header h3 {
             margin: 0;
-            font-size: 1.1rem;
-            color: #f1f5f9;
+            font-size: 1.12rem;
+            color: #f8fafc;
         }
 
         .project-date {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
-            background: #0f172a;
+            background: #0b1120;
             padding: 3px 8px;
-            border-radius: 4px;
+            border-radius: 6px;
             border: 1px solid var(--border-color);
             white-space: nowrap;
+            font-family: 'JetBrains Mono', monospace;
         }
 
         .card-description {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--text-muted);
-            margin: 0 0 15px 0;
-            line-height: 1.5;
+            margin: 0 0 16px;
+            line-height: 1.6;
         }
 
         .tech-badges {
@@ -169,11 +348,13 @@
         }
 
         .mini-badge {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             background: rgba(56, 189, 248, 0.1);
             color: var(--accent-color);
-            padding: 2px 8px;
-            border-radius: 4px;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: 'JetBrains Mono', monospace;
+            border: 1px solid rgba(56, 189, 248, 0.2);
         }
 
         .card-actions {
@@ -184,83 +365,79 @@
 
         .btn-action {
             flex: 1;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-size: 0.82rem;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
             font-weight: 600;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            transition: opacity 0.2s;
+            transition: opacity 0.2s, transform 0.1s;
         }
 
-        .btn-action:hover { opacity: 0.85; }
+        .btn-action:hover { opacity: 0.9; transform: translateY(-1px); }
 
         .btn-github {
             background: var(--btn-github);
-            color: #ffffff;
+            color: #fff;
             border: 1px solid var(--border-color);
         }
 
-        .btn-demo {
-            background: var(--btn-demo);
-            color: #ffffff;
-        }
+        .btn-demo { background: var(--btn-demo); color: #fff; }
+        .btn-demo-green { background: #059669; color: #fff; }
 
-        .btn-demo-green {
-            background: #059669;
-            color: #ffffff;
-        }
-
-        .ai-card {
+        .competencies-card {
             background: var(--card-bg);
-            padding: 25px;
-            border-radius: 10px;
+            padding: 28px;
+            border-radius: 14px;
             border: 1px solid var(--border-color);
             border-left: 4px solid var(--accent-color);
-            margin-bottom: 40px;
         }
 
-        .ai-card h3 { margin-top: 0; color: var(--text-main); font-size: 1.1rem; }
-
-        .roadmap-list {
+        .competencies-list {
             list-style: none;
             padding: 0;
-            margin: 15px 0 0 0;
-        }
-
-        .roadmap-list li {
-            margin-bottom: 10px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
+            margin: 16px 0 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 10px;
         }
 
-        .roadmap-list li i { color: #10b981; }
+        .competencies-list li {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .competencies-list li i {
+            color: var(--accent-green);
+            margin-top: 4px;
+        }
 
         .contact-section {
-            padding: 30px;
-            background: #111827;
+            margin-top: 50px;
+            padding: 36px;
+            background: linear-gradient(135deg, #111c33 0%, #0b1120 100%);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
+            border-radius: 16px;
             text-align: center;
         }
 
         .contact-buttons {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 14px;
             justify-content: center;
-            margin-top: 20px;
+            margin-top: 22px;
         }
 
         .btn-contact {
-            padding: 10px 20px;
-            border-radius: 6px;
+            padding: 11px 22px;
+            border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
             font-size: 0.9rem;
@@ -268,43 +445,156 @@
             align-items: center;
             gap: 8px;
             color: white;
+            transition: opacity 0.2s;
         }
 
+        .btn-contact:hover { opacity: 0.9; }
         .btn-whatsapp { background: #059669; }
         .btn-linkedin { background: #0284c7; }
 
         footer {
             margin-top: 40px;
             text-align: center;
-            padding: 20px;
+            padding: 24px;
             color: var(--text-muted);
             font-size: 0.8rem;
+            border-top: 1px solid var(--border-color);
         }
     </style>
 </head>
 <body>
 
+    <nav class="navbar">
+        <a href="#" class="nav-brand">
+            <i class="fas fa-terminal"></i> Darwin Braca
+        </a>
+        <div class="nav-links">
+            <a href="#case-study">Caso de Estudio</a>
+            <a href="#projects">Proyectos</a>
+            <a href="#competencies">Competencias</a>
+            <a href="#contact">Contacto</a>
+        </div>
+    </nav>
+
     <header>
         <img src="perfil.jpg" alt="Darwin Braca" class="profile-img">
         <h1>Darwin Braca</h1>
-        <p class="subtitle">Platform Engineer | Infraestructura, Observabilidad & Automatización</p>
+        <p class="subtitle">Platform & DevSecOps Engineer</p>
+        <div class="status-pill">
+            <i class="fas fa-circle"></i> Disponible para proyectos de Infraestructura, GitOps & SRE
+        </div>
         <div class="tags">
             <span class="tag"><i class="fas fa-cubes"></i> Kubernetes</span>
-            <span class="tag"><i class="fas fa-sync-alt"></i> Argo CD</span>
-            <span class="tag"><i class="fas fa-dharmachakra"></i> Helm</span>
-            <span class="tag"><i class="fab fa-docker"></i> Docker</span>
-            <span class="tag"><i class="fas fa-layer-group"></i> Terraform</span>
-            <span class="tag"><i class="fas fa-terminal"></i> Ansible</span>
+            <span class="tag"><i class="fas fa-sync-alt"></i> Argo CD / Rollouts</span>
+            <span class="tag"><i class="fab fa-docker"></i> Docker & Gunicorn</span>
+            <span class="tag"><i class="fas fa-shield-halved"></i> DevSecOps (SAST/SCA/DAST)</span>
             <span class="tag"><i class="fas fa-chart-line"></i> Prometheus & Grafana</span>
-            <span class="tag"><i class="fab fa-python"></i> Python</span>
-            <span class="tag"><i class="fas fa-brain"></i> AI Knowledge</span>
+            <span class="tag"><i class="fas fa-mobile-screen"></i> Edge / Hybrid (Termux + Cloud)</span>
+            <span class="tag"><i class="fab fa-python"></i> Python / Flask / SQLite</span>
         </div>
     </header>
 
     <div class="main-container">
-        
-        <div class="section-title">
-            <i class="fas fa-code-branch" style="color: var(--accent-color);"></i> Proyectos Destacados
+
+        <!-- Métricas de Enfoque -->
+        <div class="metrics-bar">
+            <div class="metric-box">
+                <div class="value">CI/CD</div>
+                <div class="label">Pipelines Seguros con Quality Gates</div>
+            </div>
+            <div class="metric-box">
+                <div class="value">Multi-Env</div>
+                <div class="label">Dev / QA / Prod con Rollback</div>
+            </div>
+            <div class="metric-box">
+                <div class="value">SRE</div>
+                <div class="label">Observabilidad y Alertas Anti-Spam</div>
+            </div>
+            <div class="metric-box">
+                <div class="value">Hybrid</div>
+                <div class="label">Edge Android + Cloud Free Tier</div>
+            </div>
+        </div>
+
+        <!-- Caso de Estudio del Último Proyecto -->
+        <div class="section-title" id="case-study">
+            <i class="fas fa-microchip"></i> Último Caso de Estudio
+        </div>
+
+        <div class="case-study">
+            <div class="case-header">
+                <div>
+                    <h2>Bot Financiero & Plataforma Híbrida DevSecOps</h2>
+                    <p style="margin: 6px 0 0; color: var(--text-muted); font-size: 0.9rem;">
+                        Arquitectura Edge–Cloud autónoma: Redmi A7 (Termux/Debian) + GitLab CI/CD + Render + Telegram + Observabilidad SRE.
+                    </p>
+                </div>
+                <span class="date-badge"><i class="far fa-calendar-alt"></i> Dic 2026 · Producción Activa</span>
+            </div>
+
+            <div class="case-grid">
+                <div class="case-block">
+                    <h4><i class="fas fa-layer-group"></i> Infraestructura Híbrida & Edge</h4>
+                    <ul>
+                        <li><strong>Nodo Edge Android:</strong> Redmi A7 con Termux + Debian <code>proot-distro</code>, SSH seguro, <code>tmux</code>, <code>Termux:Boot</code> y wake-lock.</li>
+                        <li><strong>Resiliencia:</strong> Mitigación del <em>Phantom Process Killer</em> de Android vía ADB inalámbrico (<code>max_phantom_processes</code>).</li>
+                        <li><strong>Nube Alta Disponibilidad:</strong> Render con Gunicorn (<code>$PORT</code>) + GitLab Pipeline Schedules (L-V 8:00/12:00/18:00 <code>America/Caracas</code>).</li>
+                        <li><strong>Gestión:</strong> Scripts <code>auto_start.sh</code>, <code>watchdog.sh</code> y <code>net_alert.sh</code> (caídas de red &gt;30 min sin spam).</li>
+                    </ul>
+                </div>
+
+                <div class="case-block">
+                    <h4><i class="fas fa-shield-halved"></i> DevSecOps Pipeline (GitLab)</h4>
+                    <ul>
+                        <li><strong>SAST bloqueante:</strong> Bandit ajustado con <code># nosec</code> para falsos positivos y escaneo separado de <code>tests/</code>.</li>
+                        <li><strong>SCA & Secretos:</strong> Trivy (vulnerabilidades/secretos) + TruffleHog.</li>
+                        <li><strong>DAST:</strong> OWASP ZAP (baseline scan manual, <code>allow_failure: true</code>).</li>
+                        <li><strong>Build:</strong> Docker hacia GitLab Container Registry.</li>
+                        <li><strong>Calidad & Gobernanza:</strong> 10+ tests con <code>pytest</code>, ruff/mypy/black, rama <code>main</code> protegida y Merge Requests obligatorios.</li>
+                    </ul>
+                </div>
+
+                <div class="case-block">
+                    <h4><i class="fas fa-chart-line"></i> SRE, Observabilidad & Datos</h4>
+                    <ul>
+                        <li><strong>Aplicación:</strong> Flask + SQLite WAL, APIs BCV/Binance P2P, validación de días hábiles y feriados Venezuela (<code>holidays.VE</code>).</li>
+                        <li><strong>Telemetría:</strong> Dashboard Chart.js (<code>/dashboard</code>), API <code>/api/tasas</code> y <code>/estatus</code> (batería/temperatura Termux API + RAM/CPU Prometheus).</li>
+                        <li><strong>Monitorización:</strong> Prometheus + Node Exporter (con flags <code>--no-collector.*</code> por restricciones de <code>/proc</code> en Android) + Grafana.</li>
+                        <li><strong>Alertas:</strong> Regla RAM &gt;90% hacia Telegram, control de estado <code>No Data</code> y aviso de recuperación.</li>
+                        <li><strong>Entornos y DR:</strong> Dev/QA/Prod locales con <code>deploy-local.sh</code>, smoke tests, <code>rollback-local.sh</code>, backups con <code>PRAGMA integrity_check</code> y restore test.</li>
+                    </ul>
+                </div>
+
+                <div class="case-block roadmap-block">
+                    <h4><i class="fas fa-road"></i> Roadmap / Próximos Pasos (En curso)</h4>
+                    <ul>
+                        <li><strong>Fase 3 en progreso:</strong> Backup diario 02:00 automatizado, rotación 7 días y dead man's switch con Healthchecks.io en Render.</li>
+                        <li><strong>SLO & Runbooks:</strong> Publicación de SLOs (99% cron exitoso), ADRs y runbooks de incidentes.</li>
+                        <li><strong>Supply Chain:</strong> Generación de SBOM con Syft/Trivy y firma de imágenes con Cosign.</li>
+                        <li><strong>Kubernetes:</strong> Migración de manifiestos a K3s + Argo CD en free tier (Oracle Cloud/GitHub Codespaces) con GitOps.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tech-badges" style="margin-bottom: 0;">
+                <span class="mini-badge">Python / Flask</span>
+                <span class="mini-badge">Gunicorn</span>
+                <span class="mini-badge">SQLite WAL</span>
+                <span class="mini-badge">GitLab CI/CD</span>
+                <span class="mini-badge">Bandit / Trivy</span>
+                <span class="mini-badge">TruffleHog / ZAP</span>
+                <span class="mini-badge">Docker</span>
+                <span class="mini-badge">Prometheus / Grafana</span>
+                <span class="mini-badge">Termux / Debian</span>
+                <span class="mini-badge">ADB</span>
+                <span class="mini-badge">Render</span>
+                <span class="mini-badge">Telegram API</span>
+            </div>
+        </div>
+
+        <!-- Proyectos Destacados -->
+        <div class="section-title" id="projects">
+            <i class="fas fa-code-branch"></i> Proyectos & Laboratorios
         </div>
 
         <div class="projects-grid">
@@ -338,7 +628,7 @@
                 </div>
             </div>
 
-            <!-- Proyecto: AppMovil (ACTUALIZADO con botón Demo) -->
+            <!-- Proyecto: AppMovil -->
             <div class="project-card">
                 <div>
                     <div class="card-header">
@@ -459,14 +749,14 @@
                 </div>
             </div>
 
-            <!-- Proyecto: Bot Financiero & Pipeline CI/CD -->
+            <!-- Proyecto: Bot Financiero (Tarjeta secundaria con fecha actualizada) -->
             <div class="project-card">
                 <div>
                     <div class="card-header">
-                        <h3>Bot Financiero & Pipeline CI/CD</h3>
-                        <span class="project-date"><i class="far fa-calendar-alt"></i> Ago 2026</span>
+                        <h3>Bot Financiero & Pipeline CI/CD (Repo)</h3>
+                        <span class="project-date"><i class="far fa-calendar-alt"></i> Dic 2026</span>
                     </div>
-                    <p class="card-description">Automatización de consultas de tasas (BCV y Binance P2P) en Telegram con Python, Flask y Gunicorn. Orquestado con GitLab CI/CD y Render.</p>
+                    <p class="card-description">Repositorio del proyecto de automatización de tasas BCV/Binance con Flask, SQLite WAL y despliegue híbrido. Ver caso de estudio arriba para el detalle de DevSecOps, SRE y Edge Computing.</p>
                     <div class="tech-badges">
                         <span class="mini-badge">Python</span>
                         <span class="mini-badge">GitLab CI/CD</span>
@@ -579,24 +869,31 @@
 
         </div>
 
-        <!-- Tópicos de Interés -->
-        <div class="ai-card">
-            <h3><i class="fas fa-list-ul" style="color: var(--accent-color);"></i> Tópicos de Interés & Roadmap</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">Especialización en desarrollo de proyectos bajo los siguientes pilares:</p>
-            <ul class="roadmap-list">
-                <li><i class="fas fa-check-circle"></i> Entrega Continua & GitOps declarativo con Argo CD y Helm en Kubernetes.</li>
-                <li><i class="fas fa-check-circle"></i> Estrategias de despliegue progresivo (Blue/Green, Canary) con Argo Rollouts.</li>
-                <li><i class="fas fa-check-circle"></i> Aprovisionamiento de Infraestructura como Código con Terraform & Ansible.</li>
-                <li><i class="fas fa-check-circle"></i> Observabilidad Avanzada y Monitoreo de Métricas con Prometheus & Grafana.</li>
-                <li><i class="fas fa-check-circle"></i> Filosofía y Métricas SRE (SLO, SLI, Error Budgets & Blameless Postmortems).</li>
-                <li><i class="fas fa-check-circle"></i> DevSecOps: Pipelines dinámicos de integración continua en GitLab CI & GitHub Actions.</li>
+        <!-- Competencias Senior -->
+        <div class="section-title" id="competencies">
+            <i class="fas fa-award"></i> Competencias & Enfoque Senior
+        </div>
+
+        <div class="competencies-card">
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0;">
+                Especialización práctica en ingeniería de plataforma, seguridad de la cadena de suministro y operaciones confiables:
+            </p>
+            <ul class="competencies-list">
+                <li><i class="fas fa-check-circle"></i> <span><strong>GitOps & Progressive Delivery:</strong> Argo CD, Argo Rollouts (Canary/Blue-Green), Helm y self-healing en Kubernetes.</span></li>
+                <li><i class="fas fa-check-circle"></i> <span><strong>DevSecOps End-to-End:</strong> SAST/SCA/DAST (Bandit, Trivy, TruffleHog, OWASP ZAP), quality gates y ramas protegidas.</span></li>
+                <li><i class="fas fa-check-circle"></i> <span><strong>Observabilidad y SRE:</strong> Prometheus, Grafana, Node Exporter, diseño de alertas sin fatiga, SLOs y runbooks.</span></li>
+                <li><i class="fas fa-check-circle"></i> <span><strong>Infraestructura como Código:</strong> Terraform, Ansible, Docker multi-stage y despliegue híbrido Cloud/Edge.</span></li>
+                <li><i class="fas fa-check-circle"></i> <span><strong>Resiliencia en Entornos Hostiles:</strong> Diagnóstico de causa raíz en Android/Termux, mitigación de OOM y procesos fantasma vía ADB.</span></li>
+                <li><i class="fas fa-check-circle"></i> <span><strong>Cultura de Ingeniería:</strong> Multi-entorno (Dev/QA/Prod), rollback con smoke test, backups verificados y documentación ADR.</span></li>
             </ul>
         </div>
 
         <!-- Contacto -->
-        <div class="contact-section">
-            <h3 style="margin:0 0 10px 0;">¿Hablamos sobre un proyecto o vacante?</h3>
-            <p style="color: var(--text-muted); margin:0; font-size: 0.9rem;">Disponible para proyectos de infraestructura, migración a contenedores u observabilidad.</p>
+        <div class="contact-section" id="contact">
+            <h3 style="margin:0 0 10px 0; font-size: 1.4rem;">¿Hablamos sobre un proyecto o vacante?</h3>
+            <p style="color: var(--text-muted); margin:0; font-size: 0.92rem;">
+                Disponible para proyectos de infraestructura, migración a contenedores, DevSecOps u observabilidad.
+            </p>
             <div class="contact-buttons">
                 <a href="https://wa.me/584242564311" class="btn-contact btn-whatsapp" target="_blank">
                     <i class="fab fa-whatsapp"></i> WhatsApp Directo
@@ -607,7 +904,7 @@
             </div>
         </div>
 
-        <footer>© 2026 Darwin Braca | Platform Engineer Portfolio</footer>
+        <footer>© 2026 Darwin Braca | Platform & DevSecOps Engineer Portfolio</footer>
     </div>
 
 </body>
